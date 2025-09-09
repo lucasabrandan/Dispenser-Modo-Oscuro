@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es" class="bg-gray-900 antialiased font-inter">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispensers La Plata - Repuestos (Modo Oscuro)</title>
+    <!-- Tailwind CSS para estilos rápidos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Tus estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- HEADER: Título y navegación principal -->
+    <header class="bg-[#231f20] shadow-md py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-[#f6b81a]">Dispensers La Plata</h1>
+            <nav class="hidden md:block">
+                <!-- Enlaces de navegación a secciones de la página -->
+                <a href="#repuestos-section" class="text-gray-200 hover:text-[#f6b81a] transition-colors duration-300 mx-4 font-semibold">Repuestos</a>
+                <a href="#contact-section" class="text-gray-200 hover:text-[#f6b81a] transition-colors duration-300 mx-4 font-semibold">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: Imagen de fondo y mensaje principal -->
+    <section id="hero-section" class="relative bg-gray-800 text-gray-100 h-[60vh] md:h-[80vh] flex items-center justify-center text-center overflow-hidden">
+        <!-- Imagen de fondo con opacidad -->
+        <img src="https://images.unsplash.com/photo-1629853907310-91a7c36a282f?q=80&w=1974&auto=format&fit=crop" alt="Reparación de dispensadores de agua" class="absolute inset-0 w-full h-full object-cover opacity-20 z-0">
+        <div class="relative z-10 px-6">
+            <!-- Título y subtítulo -->
+            <h2 class="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight mb-4 animate-fadeInUp text-white">Repuestos para tu Dispenser</h2>
+            <p class="text-xl md:text-2xl font-light mb-8 animate-fadeIn delay-200">Encuentra los componentes de alta calidad que necesitas.</p>
+            <!-- Botón para ir a la sección de repuestos -->
+            <a href="#repuestos-section" class="bg-[#f6b81a] text-[#231f20] py-3 px-8 rounded-full font-bold text-lg hover:bg-[#e74c3c] transition-all duration-300 shadow-lg transform hover:scale-105 animate-fadeIn delay-500">
+                Ver Repuestos
+            </a>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-6 py-12">
+        <!-- SECCIÓN DE REPUESTOS: Buscador, filtro y listado de productos -->
+        <section id="repuestos-section">
+            <h2 class="text-4xl font-bold text-center text-gray-100 mb-12">Nuestros Repuestos</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-8">
+                <!-- Buscador de productos -->
+                <div class="relative w-full md:w-1/2">
+                    <input type="text" id="product-search" placeholder="Busca un repuesto..." class="w-full p-3 rounded-lg border-2 border-gray-600 bg-gray-700 text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#f6b81a] transition-all shadow-sm">
+                    <!-- Sugerencias de búsqueda (autocompletado) -->
+                    <div id="suggestions-container" class="absolute top-full left-0 mt-1 w-full z-10"></div>
+                </div>
+                <!-- Filtro por categoría -->
+                <select id="category-filter" class="w-full md:w-1/4 p-3 rounded-lg border-2 border-gray-600 bg-gray-700 text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#f6b81a] transition-all shadow-sm">
+                    <option value="all">Todas las Categorías</option>
+                </select>
+            </div>
+            <!-- Contenedor donde se insertan las tarjetas de productos con JS -->
+            <div id="products-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- MODAL DE PRODUCTO: Detalle de producto seleccionado -->
+        <div id="product-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50 p-4 hidden">
+            <div class="bg-gray-800 text-gray-100 rounded-xl shadow-2xl overflow-hidden max-w-3xl w-full mx-auto p-6 md:flex relative">
+                <!-- Botón para cerrar el modal -->
+                <button class="close-button absolute top-4 right-4 text-gray-400 hover:text-gray-200 text-3xl font-bold">&times;</button>
+                <div class="md:w-1/2">
+                    <!-- Imagen del producto -->
+                    <div class="w-full h-auto flex items-center justify-center bg-gray-700 rounded-lg overflow-hidden mb-4 shadow-inner">
+                        <img id="modal-image" src="" alt="Imagen del producto en detalle" class="max-w-full max-h-full object-contain rounded-lg">
+                    </div>
+                    <!-- Botones para navegar entre productos -->
+                    <div class="flex justify-between mt-4">
+                        <button id="prev-btn" class="bg-[#f6b81a] text-[#231f20] p-2 rounded-full hover:bg-[#e74c3c] transition-colors duration-300">&lt;</button>
+                        <button id="next-btn" class="bg-[#f6b81a] text-[#231f20] p-2 rounded-full hover:bg-[#e74c3c] transition-colors duration-300">&gt;</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-6 mt-4 md:mt-0">
+                    <!-- Nombre y descripciones del producto -->
+                    <h3 id="modal-name" class="text-3xl font-bold text-gray-100 mb-2"></h3>
+                    <p id="modal-description" class="text-gray-400 mb-4"></p>
+                    <p id="modal-full-description" class="text-gray-300 mb-6"></p>
+                    
+                    <!-- Selección de cantidad -->
+                    <div class="flex flex-col gap-2 mb-4">
+                        <div class="flex items-center gap-4">
+                            <label for="quantity-input" class="font-semibold text-gray-200">Cantidad:</label>
+                            <input type="number" id="quantity-input" value="1" min="1" class="w-24 p-2 rounded-lg border-2 border-gray-600 bg-gray-700 text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#f6b81a]">
+                        </div>
+                        <!-- Mensaje de error si la cantidad es inválida -->
+                        <div id="quantity-error" class="hidden text-sm text-red-400 font-medium px-2 py-1 rounded-md transition-opacity duration-300 bg-red-900/40">
+                            La cantidad debe ser un número mayor a 0.
+                        </div>
+                    </div>
+                    <!-- Botón para agregar el producto a la lista/carrito -->
+                    <button id="add-to-cart-btn" class="w-full bg-green-500 text-white text-center py-3 rounded-lg font-bold text-lg hover:bg-green-600 transition-colors duration-300">
+                        Agregar a la lista
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+    
+    <!-- BOTÓN FLOTANTE DE WHATSAPP: Acceso rápido al carrito/lista -->
+    <button id="whatsapp-floating-btn" class="fixed bottom-6 right-6 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-transform duration-300 transform hover:scale-110 z-40 hidden">
+        <i class="fab fa-whatsapp text-3xl"></i>
+        <!-- Contador de productos en la lista -->
+        <span id="cart-counter" class="absolute top-0 right-0 transform translate-x-1/2 -translate-y-1/2 bg-red-500 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+    </button>
+    
+    <!-- MODAL DEL CARRITO/LISTA: Muestra los productos seleccionados -->
+    <div id="cart-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50 p-4 hidden">
+        <div class="bg-gray-800 text-gray-100 rounded-xl shadow-2xl overflow-hidden max-w-lg w-full mx-auto p-6 relative">
+            <!-- Botón para cerrar el modal -->
+            <button class="cart-close-button absolute top-4 right-4 text-gray-400 hover:text-gray-200 text-3xl font-bold">&times;</button>
+            <h3 class="text-2xl font-bold text-gray-100 mb-6">Mi Lista de Repuestos</h3>
+            <!-- Aquí se renderizan los productos agregados a la lista -->
+            <div id="cart-items-container" class="max-h-80 overflow-y-auto mb-6 no-scrollbar">
+                <!-- Cart items will be rendered here -->
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <!-- Botón para enviar la lista por WhatsApp -->
+                <button id="send-whatsapp-btn" class="w-full md:w-auto flex-1 bg-green-500 text-white py-3 px-6 rounded-lg font-bold text-lg hover:bg-green-600 transition-colors duration-300">
+                    Enviar a WhatsApp
+                </button>
+                <!-- Botón para vaciar la lista -->
+                <button id="clear-cart-btn" class="w-full md:w-auto flex-1 bg-red-500 text-white py-3 px-6 rounded-lg font-bold text-lg hover:bg-red-600 transition-colors duration-300">
+                    Vaciar Lista
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SECCIÓN DE CONTACTO: Información y botón de WhatsApp -->
+    <section id="contact-section" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-gray-100 mb-6">¿Necesitas Ayuda?</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-300 mb-8">
+                Si tienes alguna duda sobre un repuesto o necesitas asistencia, estamos aquí para ayudarte. 
+                Envíanos un mensaje y te responderemos a la brevedad.
+            </p>
+            <!-- Botón para enviar mensaje por WhatsApp -->
+            <a href="https://wa.me/5491166082608?text=Hola,%20tengo%20una%20consulta%20sobre%20un%20repuesto." target="_blank" class="inline-block bg-green-500 text-white py-3 px-8 rounded-full font-bold text-lg hover:bg-green-600 transition-all duration-300 shadow-lg transform hover:scale-105">
+                Enviar un Mensaje por WhatsApp
+            </a>
+        </div>
+    </section>
+    
+    <!-- MENSAJE FLOTANTE: Notificación de producto agregado/eliminado -->
+    <div id="add-message" class="fixed bottom-24 right-8 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg font-bold text-lg opacity-0 pointer-events-none transition-all duration-500 z-50">
+        ¡Producto agregado a la lista!
+    </div>
+
+    <!-- Tu archivo JS principal para la lógica de la página -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/* Fuente principal para todo el sitio */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Importa las bases, componentes y utilidades de Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aplica la fuente Inter a todo el body */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Animación: Aparece desde abajo hacia arriba */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translate3d(0, 100%, 0); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Animación: Aparece suavemente */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Animación: Efecto de "agregado al carrito" en la tarjeta */
+@keyframes addtobasket {
+    0% { transform: scale(1); border: 2px solid transparent; }
+    50% { transform: scale(1.05); border: 2px solid #34D399; }
+    100% { transform: scale(1); border: 2px solid #34D399; }
+}
+
+/* Animación: Aparece haciendo "pop" */
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Animación: Desaparece haciendo "pop" */
+@keyframes popOut {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.5); opacity: 0; }
+}
+
+/* Clases utilitarias para animaciones */
+.animate-fadeInUp { animation: fadeInUp 1s ease-out; }
+.animate-fadeIn { animation: fadeIn 1s ease-out; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-500 { animation-delay: 0.5s; }
+.card-added { animation: addtobasket 0.6s ease-out; }
+.error-message { animation: popIn 0.3s ease-out; }
+.error-message.hidden { animation: popOut 0.3s ease-in forwards; }
+
+/* Oculta la barra de scroll en los contenedores con esta clase */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Estilos base para el mensaje flotante de agregado/eliminado */
+#add-message {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+/* Cuando se muestra el mensaje flotante */
+#add-message.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-10px);
+}
